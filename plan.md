@@ -6,20 +6,22 @@ A step-by-step guide to learning Git and GitHub from scratch. This guide uses th
 
 ## Table of Contents
 
-1. [What is Git & GitHub?](#1-what-is-git--github)
-2. [Installing Git](#2-installing-git)
-3. [Initial Setup](#3-initial-setup)
-4. [Basic Terminal Commands](#4-basic-terminal-commands)
-5. [Creating Your First Repository](#5-creating-your-first-repository)
-6. [Tracking Changes](#6-tracking-changes)
-7. [Connecting to GitHub](#7-connecting-to-github)
-8. [Pushing & Pulling](#8-pushing--pulling)
-9. [Branching](#9-branching)
-10. [Pull Requests](#10-pull-requests)
-11. [Merging Branches](#11-merging-branches)
+1. ~~[What is Git & GitHub?](#1-what-is-git--github)~~ ✅
+2. ~~[Installing Git](#2-installing-git)~~ ✅
+3. ~~[Initial Setup](#3-initial-setup)~~ ✅
+4. ~~[Basic Terminal Commands](#4-basic-terminal-commands)~~ ✅
+5. ~~[Creating Your First Repository](#5-creating-your-first-repository)~~ ✅
+6. ~~[Tracking Changes](#6-tracking-changes)~~ ✅
+7. ~~[Connecting to GitHub](#7-connecting-to-github)~~ ✅
+8. ~~[Pushing & Pulling](#8-pushing--pulling)~~ ✅
+9. ~~[Branching](#9-branching)~~ ✅
+10. ~~[Pull Requests](#10-pull-requests)~~ ✅
+11. ~~[Merging Branches](#11-merging-branches)~~ ✅
 12. [Handling Merge Conflicts](#12-handling-merge-conflicts)
-13. [Useful Extras](#13-useful-extras)
-14. [Cheat Sheet](#14-cheat-sheet)
+13. [GitHub Issues](#13-github-issues)
+14. [GitHub Projects](#14-github-projects)
+15. [Useful Extras](#15-useful-extras)
+16. [Cheat Sheet](#16-cheat-sheet)
 
 ---
 
@@ -569,7 +571,212 @@ git commit -m "Resolve merge conflict in greet function"
 
 ---
 
-## 13. Useful Extras
+## 13. GitHub Issues
+
+**Issues** are GitHub's built-in way to track bugs, feature requests, and tasks. They connect directly to your branches and PRs, creating a paper trail from "we need to fix this" to "here's the code that fixed it."
+
+### What's in an Issue?
+
+- **Title** — a short description of the bug or task
+- **Description** — details, steps to reproduce, expected behavior (supports Markdown)
+- **Labels** — categories like `bug`, `enhancement`, `good first issue`
+- **Assignees** — who's responsible for the work
+- **Milestones** — group issues toward a release or deadline
+
+### Scenario: Report and Fix a Bug
+
+Imagine a user reports that the background color on your page is too dark. Here's the full workflow:
+
+**Step 1 — Create an issue on GitHub (Web UI):**
+1. Go to your repository on GitHub
+2. Click the **Issues** tab
+3. Click **New issue**
+4. Title: `Background color is too dark and hard to read`
+5. Description:
+   ```
+   The current background color (#333) makes text hard to read.
+   Expected: A lighter background color for better readability.
+   ```
+6. Add the label `bug` (click the gear icon next to Labels)
+7. Assign yourself (click the gear icon next to Assignees)
+8. Click **Submit new issue**
+
+GitHub assigns it a number (e.g., `#3`).
+
+**Step 2 — Create a branch to fix it:**
+```bash
+git checkout main
+git pull
+git checkout -b fix/background-color
+```
+
+> **Tip:** You can also create a branch directly from the issue page on GitHub by clicking **Create a branch** in the right sidebar.
+
+**Step 3 — Make the fix:**
+Open `style.css` and change the background color to something lighter.
+
+```bash
+git add style.css
+git commit -m "Fix background color for readability (Fixes #3)"
+```
+
+> **Key detail:** Writing `Fixes #3` (or `Closes #3`) in the commit message or PR description will **automatically close the issue** when the PR is merged.
+
+**Step 4 — Push and open a PR:**
+```bash
+git push -u origin fix/background-color
+```
+Then create a PR on GitHub. In the PR description, write:
+```
+Fixes #3 — Changed background to a lighter color for better readability.
+```
+
+**Step 5 — Merge the PR:**
+Once approved, merge the PR. Issue `#3` will automatically close because of the `Fixes #3` keyword.
+
+### Linking Keywords
+
+These keywords in a commit message or PR description auto-close the referenced issue on merge:
+
+| Keyword | Example |
+|---------|---------|
+| `Fixes #3` | Closes issue #3 |
+| `Closes #3` | Closes issue #3 |
+| `Resolves #3` | Closes issue #3 |
+
+### Referencing Without Closing
+
+If you want to mention an issue without closing it, just use the number:
+```
+Related to #3 — this PR addresses part of the problem.
+```
+
+### Managing Issues — GitHub CLI
+
+If you have the GitHub CLI (`gh`) installed:
+
+```bash
+# Create an issue
+gh issue create --title "Background color is too dark" --body "Needs a lighter shade for readability" --label "bug"
+
+# List open issues
+gh issue list
+
+# View a specific issue
+gh issue view 3
+
+# Close an issue
+gh issue close 3
+```
+
+---
+
+## 14. GitHub Projects
+
+**Projects** are GitHub's built-in project management boards. They let you organize issues and PRs into visual workflows — like a kanban board or spreadsheet — so you can track what's planned, in progress, and done.
+
+### How Projects Work
+
+- **Items** — you add GitHub issues, PRs, or plain draft notes to the board
+- **Views** — display items as a kanban board (columns) or a table (spreadsheet)
+- **Custom fields** — add priority, status, due dates, estimates, etc.
+- **Automation** — items can auto-move (e.g., when a PR merges, the item moves to "Done")
+
+### Scenario: Set Up a Project for This Repo
+
+**Step 1 — Create a project:**
+1. Go to your GitHub profile and click the **Projects** tab (or go to your repo's **Projects** tab)
+2. Click **New project**
+3. Choose **Board** (kanban-style) for a visual workflow
+4. Name it `Git Practice Tracker`
+5. Click **Create project**
+
+You'll see default columns: **Todo**, **In Progress**, **Done**.
+
+**Step 2 — Add issues to the project:**
+1. In your project board, click **+ Add item** at the bottom of the **Todo** column
+2. Search for your existing issues by typing `#` — your repo's issues will appear
+3. Select the issues you want to track
+4. They appear as cards in the **Todo** column
+
+**Step 3 — Create new issues directly from the board:**
+1. Click **+ Add item** at the bottom of any column
+2. Type a title and press Enter to create a draft item
+3. Click the draft item and select **Convert to issue** to turn it into a full GitHub issue linked to your repo
+
+**Step 4 — Track your work:**
+As you start working on an issue:
+1. Drag the card from **Todo** to **In Progress**
+2. Create your branch, make changes, and open a PR
+3. When the PR is merged, drag the card to **Done** (or set up automation to do this automatically)
+
+### Setting Up Automation
+
+1. Click the **...** menu on a column header (e.g., **Done**)
+2. Click **Set column automation** (or go to project **Settings > Workflows**)
+3. Enable rules like:
+   - **Item closed** → move to **Done**
+   - **Pull request merged** → move to **Done**
+   - **Item reopened** → move to **In Progress**
+
+With automation, your board stays up to date as you work — no manual dragging needed.
+
+### Practice: Full Workflow with Issues and Projects
+
+Here's a realistic scenario combining everything:
+
+1. **Create 3 issues on GitHub:**
+   - `#4` — "Add a footer to index.html" (label: `enhancement`)
+   - `#5` — "Update font family in style.css" (label: `enhancement`)
+   - `#6` — "Fix greeting function to use template literals" (label: `improvement`)
+
+2. **Add all 3 issues to your Project board** in the **Todo** column
+
+3. **Pick issue #4 to work on:**
+   - Drag it to **In Progress** on the board
+   - Create a branch locally:
+     ```bash
+     git checkout main
+     git pull
+     git checkout -b feature/add-footer
+     ```
+   - Add a footer to `index.html`
+   - Commit and push:
+     ```bash
+     git add index.html
+     git commit -m "Add footer to index.html (Closes #4)"
+     git push -u origin feature/add-footer
+     ```
+   - Open a PR on GitHub
+   - Merge the PR — issue `#4` auto-closes and moves to **Done** on the board
+
+4. **Repeat for the other issues** — each gets its own branch, PR, and card movement
+
+### Adding Custom Fields
+
+To track more details:
+1. In your project, click **+** next to the column headers to add a new field
+2. Choose a field type:
+   - **Single select** — for priority (Low, Medium, High)
+   - **Date** — for due dates
+   - **Number** — for effort estimates
+   - **Text** — for notes
+3. Fill in the fields for each item
+
+### Table View
+
+For a spreadsheet-style overview:
+1. Click **New view** in your project
+2. Choose **Table**
+3. Now you can see all items with their custom fields in rows and columns — great for filtering and sorting
+
+> **When to use each view:**
+> - **Board view** — for tracking workflow status (what's in progress, what's done)
+> - **Table view** — for sorting, filtering, and seeing all details at a glance
+
+---
+
+## 15. Useful Extras
 
 ### .gitignore
 The `.gitignore` file tells Git which files to ignore (not track). This project already has one. Common patterns:
@@ -627,7 +834,7 @@ git show abc1234
 
 ---
 
-## 14. Cheat Sheet
+## 16. Cheat Sheet
 
 ### Setup
 | Command | Description |
@@ -673,6 +880,14 @@ git show abc1234
 | `gh pr list` | List open pull requests |
 | `gh pr merge <number>` | Merge a pull request |
 | `gh pr view <number>` | View pull request details |
+
+### GitHub Issues (CLI)
+| Command | Description |
+|---------|-------------|
+| `gh issue create --title "Title"` | Create a new issue |
+| `gh issue list` | List open issues |
+| `gh issue view <number>` | View an issue |
+| `gh issue close <number>` | Close an issue |
 
 ### Undo & Fix
 | Command | Description |
