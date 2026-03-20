@@ -2,7 +2,7 @@
 // Try editing this file on a different branch to practice merge conflicts!
 
 function greet(name) {
-    return "Hello, " + name + "! Welcome to the Git Practice Project. THIS IS PRODUCTIONS MAIN GREETING.";
+    return "Hello, " + name + "! Welcome to the Git Practice Project.";
 }
 
 function add(a, b) {
