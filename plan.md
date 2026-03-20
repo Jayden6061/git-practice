@@ -1053,7 +1053,58 @@ node_modules/     # Dependencies folder
 .env              # Secret environment variables
 *.log             # All log files
 .DS_Store         # Mac system files
+.claude/          # Claude Code local settings
 ```
+
+> **Important:** `.gitignore` only prevents **untracked** files from being added. If a file is already tracked by Git (you committed it before adding it to `.gitignore`), Git will continue tracking it. See the section below on how to fix this.
+
+### Removing Files Already Tracked by Git
+
+A common situation: you commit a file (like `.env`, `.claude/`, or `node_modules/`), then later add it to `.gitignore`. The file is **still on GitHub** because `.gitignore` only prevents *new* files from being tracked — it doesn't remove files that Git already knows about.
+
+**How to remove a file from GitHub but keep it locally:**
+
+```bash
+# Remove from Git tracking only (file stays on your machine)
+git rm --cached path/to/file
+
+# For an entire directory
+git rm --cached -r path/to/directory/
+```
+
+Then commit and push:
+```bash
+git add .gitignore
+git commit -m "Remove tracked file and update .gitignore"
+git push
+```
+
+The file is now:
+- Deleted from GitHub
+- Still on your local machine
+- Ignored by Git going forward (because of `.gitignore`)
+
+**How to remove a file from both GitHub and locally:**
+
+```bash
+# Remove from Git AND delete the local file
+git rm path/to/file
+
+# For an entire directory
+git rm -r path/to/directory/
+```
+
+Then commit and push the same way.
+
+**The key difference:**
+| Command | GitHub | Local machine |
+|---------|--------|---------------|
+| `git rm --cached file` | Deleted | **Kept** |
+| `git rm file` | Deleted | Deleted |
+
+> **Real-world example:** In this project, `.claude/settings.local.json` was committed before `.claude/` was added to `.gitignore`. We fixed it by running `git rm --cached .claude/settings.local.json`, updating `.gitignore`, and committing. The file is gone from GitHub but still works locally.
+
+> **Tip:** Before your first commit on any project, set up your `.gitignore`. It's much easier to prevent files from being tracked than to remove them after the fact.
 
 ### Stash (Temporarily Save Changes)
 Need to switch branches but aren't ready to commit?
