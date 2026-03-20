@@ -421,6 +421,125 @@ gh pr review 1 --approve
 gh pr review 1 --request-changes --body "Please update the color variable name"
 ```
 
+### Practice: Draft PR Workflow (Start to Finish)
+
+A **draft PR** tells your team "I've started work — here's my direction, but it's not ready for review yet." This is the standard workflow at most companies: push early, open a draft, keep pushing commits, then mark it ready when you're done.
+
+> **Important clarification:** Pushing a branch to GitHub does **not** create a pull request. GitHub shows a helpful banner suggesting you create one, but that's just a shortcut — no PR exists until you explicitly create it.
+
+**Scenario:** You're going to add a navigation bar to `index.html`. You'll open a draft PR after your first commit, continue pushing updates, and then mark it ready for review.
+
+**Step 1 — Create a branch and make your first change:**
+```bash
+git checkout main
+git pull
+git checkout -b feature/add-navbar
+```
+
+Open `index.html` and add a basic `<nav>` element inside the `<body>`, above the existing content:
+```html
+<nav>
+    <a href="#">Home</a>
+</nav>
+```
+
+Stage, commit, and push:
+```bash
+git add index.html
+git commit -m "Add basic navbar structure"
+git push -u origin feature/add-navbar
+```
+
+At this point your branch is on GitHub, but **no PR exists yet**. If you go to your repo on GitHub, you'll see a banner like "feature/add-navbar had recent pushes — Compare & pull request." That banner is just a suggestion, not a PR.
+
+**Step 2 — Open a draft pull request:**
+
+Using the GitHub CLI:
+```bash
+gh pr create --draft --title "Add navigation bar to index.html" --body "Adding a navbar with links to the page.
+
+This is still a work in progress — more links and styling coming."
+```
+
+Or via the Web UI:
+1. Click the **Compare & pull request** banner (or go to Pull requests > New pull request)
+2. Fill in the title and description
+3. Click the dropdown arrow on the green button and select **Create draft pull request**
+
+Your PR now exists on GitHub but is clearly marked as a **Draft**. Teammates can see your progress and leave early comments, but the PR **cannot be merged** in this state.
+
+**Step 3 — Keep working and pushing updates:**
+
+Add more links to the `<nav>` in `index.html`:
+```html
+<nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+</nav>
+```
+
+```bash
+git add index.html
+git commit -m "Add About and Contact links to navbar"
+git push
+```
+
+Now add some styling. Open `style.css` and add navbar styles:
+```css
+nav {
+    background-color: #333;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+}
+```
+
+```bash
+git add style.css
+git commit -m "Add navbar styling"
+git push
+```
+
+Each push automatically updates the existing PR — you don't need to create a new one. Go to your PR on GitHub and click the **Commits** tab to see all three commits listed.
+
+**Step 4 — Mark the PR as ready for review:**
+
+When you're satisfied with the changes:
+
+Using the GitHub CLI:
+```bash
+gh pr ready
+```
+
+Or via the Web UI:
+1. Go to your pull request on GitHub
+2. Scroll to the bottom
+3. Click **Ready for review**
+
+The PR is now open for review and can be merged.
+
+**Step 5 — Merge and clean up:**
+```bash
+# Merge the PR (from CLI)
+gh pr merge --squash --delete-branch
+
+# Update your local main
+git checkout main
+git pull --prune
+```
+
+> **Recap — what you practiced:**
+> - Pushing a branch does **not** create a PR (the banner is just a shortcut)
+> - `--draft` opens a PR that can't be merged yet — use it to share progress early
+> - Every `git push` on the branch updates the existing PR automatically
+> - `gh pr ready` (or the button on GitHub) converts the draft to a full PR
+> - `--prune` on pull cleans up deleted remote-tracking branches
+
 ---
 
 ## 11. Merging Branches
