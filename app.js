@@ -2,7 +2,7 @@
 // Try editing this file on a different branch to practice merge conflicts!
 
 function greet(name) {
-    return "Hello, " + name + "! Welcome to the Git Practice Project. I MANUALLY ADJUSTED THE GREEETING MESSAGE TO SIMULATE A MANUAL EDIT TO RESOLVE THE MERGE CONFLICT.";
+    return "Hello, " + name + "! Welcome to the Git Practice Project.";
 }
 
 function add(a, b) {
