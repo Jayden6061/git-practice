@@ -603,9 +603,31 @@ A **merge conflict** happens when two branches change the same lines in the same
 - Two people edit the same line in the same file on different branches
 - One branch deletes a file that another branch modified
 
-### Practice: Create a Merge Conflict
+### Understanding Conflict Markers
 
-Follow these steps to intentionally create and resolve a conflict:
+When Git finds a conflict, it inserts markers into the file:
+
+```javascript
+<<<<<<< HEAD
+    // Code from YOUR current branch (the branch you're merging INTO)
+=======
+    // Code from THEIR branch (the branch you're merging FROM)
+>>>>>>> feature/some-branch
+```
+
+- `<<<<<<< HEAD` — Start of your current branch's version
+- `=======` — Separator between the two versions
+- `>>>>>>> branch-name` — End of the incoming branch's version
+
+To resolve: delete the markers, keep the code you want (or combine both), save, then `git add` and `git commit`.
+
+> **VS Code tip:** When you open a file with conflicts, VS Code highlights them in green (current) and blue (incoming) and shows clickable buttons: **Accept Current Change**, **Accept Incoming Change**, **Accept Both Changes**, and **Compare Changes**. These buttons just edit the file for you — you still need to `git add` and `git commit` after.
+
+---
+
+### Part 1: Resolving a Merge Conflict Locally
+
+This is the simplest scenario — you merge two branches on your own machine and resolve the conflict right there.
 
 **Step 1 — Make a change on main:**
 ```bash
@@ -650,36 +672,121 @@ CONFLICT (content): Merge conflict in app.js
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-**Step 4 — See the conflict:**
-Open `app.js`. You'll see conflict markers:
-```javascript
-function greet(name) {
-<<<<<<< HEAD
-    return "Hi there, " + name + "! Ready to learn Git?";
-=======
-    return "Hey " + name + "! Let's practice Git together!";
->>>>>>> feature/new-greeting
-}
-```
-
-Here's what the markers mean:
-- `<<<<<<< HEAD` — Start of YOUR changes (the branch you're merging into)
-- `=======` — Separator between the two versions
-- `>>>>>>> feature/new-greeting` — End of THEIR changes (the branch you're merging from)
-
-**Step 5 — Resolve the conflict:**
-Delete the conflict markers and keep the version you want (or combine them):
+**Step 4 — See and resolve the conflict:**
+Open `app.js`. You'll see conflict markers. Delete them and keep the version you want (or combine them):
 ```javascript
 function greet(name) {
     return "Hey " + name + "! Ready to learn Git together?";
 }
 ```
 
-**Step 6 — Complete the merge:**
+**Step 5 — Complete the merge:**
 ```bash
 git add app.js
 git commit -m "Resolve merge conflict in greet function"
 ```
+
+**Step 6 — Clean up:**
+```bash
+git branch -d feature/new-greeting
+```
+
+> **Recap — Part 1:** You merged a feature branch into main locally, hit a conflict, resolved it in your editor, and committed the result. The feature branch only existed on your machine.
+
+---
+
+### Part 2: Resolving a Merge Conflict Through a Pull Request
+
+In a real team workflow, you won't merge directly into main locally. You'll push your branch to GitHub and open a PR. If main has changed since you branched off, GitHub will detect the conflict and **block the merge** until you resolve it.
+
+**Step 1 — Set up main with a change:**
+```bash
+git checkout main
+```
+Open `app.js` and change the `greet` function:
+```javascript
+function greet(name) {
+    return "Hello, " + name + "! Welcome to the project.";
+}
+```
+```bash
+git add app.js
+git commit -m "Update greeting on main"
+git push
+```
+
+**Step 2 — Create a feature branch with a conflicting change:**
+
+> **Important:** Create the branch *before* the main change above, so it doesn't have that commit. To simulate this, first go back one commit for the branch:
+
+```bash
+git checkout -b feature/change-greeting HEAD~1
+```
+
+Open `app.js` and change the **same** `greet` function differently:
+```javascript
+function greet(name) {
+    return "Hey, " + name + "! Let's build something great.";
+}
+```
+```bash
+git add app.js
+git commit -m "Update greeting on feature branch"
+```
+
+**Step 3 — Push the branch and open a PR:**
+```bash
+git push -u origin feature/change-greeting
+gh pr create --title "Update greeting message" --body "Changing the greeting to be more engaging."
+```
+
+**Step 4 — See the conflict on GitHub:**
+
+Go to your PR on GitHub. You'll see a warning:
+> **This branch has conflicts that must be resolved**
+
+The merge button is disabled. GitHub is telling you: "main has changed in a way that conflicts with your branch — fix it before I can merge."
+
+**Step 5 — Resolve the conflict locally (best practice):**
+
+The standard approach is to pull the latest main into your feature branch and resolve there:
+```bash
+# Make sure you're on your feature branch
+git checkout feature/change-greeting
+
+# Pull the latest main
+git fetch origin
+
+# Merge main INTO your feature branch
+git merge origin/main
+```
+
+You'll see the conflict. Open `app.js`, resolve it (delete markers, keep the code you want), then:
+```bash
+git add app.js
+git commit -m "Resolve conflict with main"
+git push
+```
+
+> **Why merge main into your branch (not the other way around)?** This keeps main untouched. Your conflict resolution lives on the feature branch where it can be reviewed as part of the PR. Main only gets updated when the PR is approved and merged.
+
+**Step 6 — Check GitHub:**
+
+Go back to your PR. GitHub now sees no conflicts — the merge button is green. Your teammate (or you) can review and merge.
+
+**Step 7 — Merge and clean up:**
+```bash
+gh pr merge --squash --delete-branch
+
+git checkout main
+git pull --prune
+```
+
+> **Recap — Part 2:**
+> - GitHub **blocks PRs with conflicts** — you can't merge until they're resolved
+> - The best practice is to merge `main` into your feature branch locally, resolve the conflict, and push
+> - This keeps the conflict resolution visible in the PR and keeps main clean
+> - After merging, clean up the branch and prune
 
 ### Tips for Handling Conflicts
 - **Don't panic** — conflicts are normal and happen all the time
@@ -687,6 +794,7 @@ git commit -m "Resolve merge conflict in greet function"
 - **Run `git status`** to see which files have conflicts
 - **Make sure you remove ALL conflict markers** (`<<<<<<<`, `=======`, `>>>>>>>`) before committing
 - **Test your code** after resolving to make sure everything still works
+- **Merge main into your branch** (not the other way around) when resolving PR conflicts
 
 ---
 
