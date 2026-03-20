@@ -796,6 +796,46 @@ git pull --prune
 - **Test your code** after resolving to make sure everything still works
 - **Merge main into your branch** (not the other way around) when resolving PR conflicts
 
+### Common Mistakes to Avoid
+
+**1. Committing with conflict markers still in the file**
+
+If you commit without removing all the `<<<<<<<`, `=======`, and `>>>>>>>` markers, your code will have literal marker text in it — and it will be broken. This is easy to do when you're rushing.
+
+How to protect yourself:
+- After resolving, **search the file** for `<<<<<<<` before committing to make sure none are left
+- **Run your code** after resolving — conflict markers will usually cause syntax errors, so you'll catch it immediately
+- Run `git diff --staged` before committing to review exactly what you're about to commit
+
+If you accidentally commit with markers still in the file, just fix the file, `git add` it, and make a new commit.
+
+**2. Committing unrelated changes on a feature branch**
+
+If your branch has uncommitted changes from other work (or leftover issues from a previous conflict), those changes will show up in your PR alongside the actual fix. This makes PRs confusing for reviewers because they can't tell what's part of the fix and what's unrelated noise.
+
+How to avoid this:
+- **Always start a feature branch from an up-to-date main:**
+  ```bash
+  git checkout main
+  git pull
+  git checkout -b fix/my-fix
+  ```
+- **Check `git status` before creating a branch** — if you have uncommitted changes, either commit them to the correct branch, stash them (`git stash`), or discard them first
+- **Check `git diff` before committing** to make sure you're only including changes related to your task
+
+If it's too late and your PR already has unrelated changes, use **Squash and merge** on GitHub. Since the unrelated changes already match main, the squash will only include the meaningful diff.
+
+**3. Not pulling main before creating a branch**
+
+If you create a feature branch from an outdated main, your branch is missing recent changes. This increases the chance of merge conflicts later and may lead to "sync" commits that clutter your PR.
+
+Always pull first:
+```bash
+git checkout main
+git pull
+git checkout -b feature/my-feature
+```
+
 ---
 
 ## 13. GitHub Issues

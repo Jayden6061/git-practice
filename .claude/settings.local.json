@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh pr:*)",
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" pr list --state all --limit 10)",
+      "Bash(where gh:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}
