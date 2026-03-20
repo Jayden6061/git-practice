@@ -2,7 +2,7 @@
 // Try editing this file on a different branch to practice merge conflicts!
 
 function greet(name) {
-    return "Hello, " + name + "! Welcome to the Git Practice Project. Ready to learn about version control and collaboration with Git?";
+    return "Hello, " + name + "! Welcome to the Git Practice Project. MAIN BRANCH TESTING.THIS IS MAIN BRANCH TEXT.";
 }
 
 function add(a, b) {
