@@ -1,0 +1,167 @@
+# =============================================================================
+# .gitignore Example File
+# =============================================================================
+# This file shows common patterns for ignoring files and folders in Git.
+# Copy this file as ".gitignore" in your project root and customize it.
+#
+# Lines starting with # are comments.
+# Blank lines are ignored.
+# =============================================================================
+
+
+# =============================================================================
+# IGNORING SPECIFIC FILES
+# =============================================================================
+# Use the exact filename to ignore a single file anywhere in the repo.
+
+.env
+.env.local
+.env.production
+credentials.json
+secrets.yaml
+
+
+# =============================================================================
+# IGNORING BY FILE EXTENSION (Wildcards)
+# =============================================================================
+# Use * as a wildcard to match patterns.
+
+# Ignore all log files
+*.log
+
+# Ignore all compiled Python files
+*.pyc
+
+# Ignore all zip/archive files
+*.zip
+*.tar.gz
+
+# Ignore all temporary files
+*.tmp
+*.swp
+
+
+# =============================================================================
+# IGNORING ENTIRE FOLDERS
+# =============================================================================
+# Add a trailing slash to ignore an entire directory and everything inside it.
+
+# JavaScript/Node dependencies
+node_modules/
+
+# Python virtual environments
+venv/
+.venv/
+
+# Build output folders
+dist/
+build/
+out/
+
+# IDE and editor folders
+.vscode/
+.idea/
+.fleet/
+
+# Tool-specific folders
+.claude/
+.cache/
+coverage/
+
+
+# =============================================================================
+# OS-GENERATED FILES
+# =============================================================================
+# These are system files that your OS creates automatically.
+# They have no place in a repo.
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Linux
+*~
+
+
+# =============================================================================
+# IGNORING FILES INSIDE A FOLDER (but keeping the folder)
+# =============================================================================
+# Sometimes you want to track a folder but ignore certain files inside it.
+#
+# Example: You have a "config/" folder. You want to track config/default.json
+# (the template) but ignore config/local.json (personal settings).
+
+config/local.json
+config/*.secret
+
+# This ignores config/local.json and config/db.secret
+# but still tracks config/default.json and config/app.json
+
+
+# =============================================================================
+# IGNORING EVERYTHING IN A FOLDER EXCEPT SPECIFIC FILES
+# =============================================================================
+# Use ! to negate (un-ignore) a pattern. This is useful when you want to
+# ignore everything in a folder but keep one or two files.
+#
+# Example: Ignore everything in "logs/" except a placeholder file.
+
+logs/*
+!logs/.gitkeep
+
+# This ignores all files in logs/ but keeps logs/.gitkeep.
+# .gitkeep is a convention — it's an empty file used to make Git track
+# an otherwise empty folder (Git doesn't track empty directories).
+#
+# Another example: Ignore all .json in data/ except the schema file.
+
+data/*.json
+!data/schema.json
+
+
+# =============================================================================
+# IGNORING FILES ONLY IN THE ROOT DIRECTORY
+# =============================================================================
+# By default, patterns match files in any directory. Use a leading slash
+# to match only in the repo root.
+
+# Ignore TODO.md only in the root, not in subdirectories
+/TODO.md
+
+# This ignores /TODO.md but NOT docs/TODO.md
+
+
+# =============================================================================
+# IGNORING FILES IN ALL SUBDIRECTORIES (Double star)
+# =============================================================================
+# Use ** to match across any number of directories.
+
+# Ignore all .env files in any nested folder
+**/.env
+
+# Ignore any "temp" folder at any depth
+**/temp/
+
+# Ignore all .log files inside any "logs" directory at any depth
+**/logs/*.log
+
+
+# =============================================================================
+# QUICK REFERENCE
+# =============================================================================
+#
+#   Pattern            | What it does
+#   -------------------|----------------------------------------------------
+#   file.txt           | Ignores file.txt anywhere in the repo
+#   /file.txt          | Ignores file.txt only in the repo root
+#   *.log              | Ignores all .log files
+#   folder/            | Ignores an entire folder
+#   folder/*.txt       | Ignores .txt files in folder/ (not subfolders)
+#   folder/**/*.txt    | Ignores .txt files in folder/ and all subfolders
+#   !important.log     | Un-ignores (keeps) important.log
+#   **/temp/           | Ignores any folder named "temp" at any depth
+#
+# =============================================================================
