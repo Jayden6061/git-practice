@@ -6,17 +6,17 @@ A step-by-step guide to learning Git and GitHub from scratch. This guide uses th
 
 ## Table of Contents
 
-1. ~~[What is Git & GitHub?](#1-what-is-git--github)~~ ✅
-2. ~~[Installing Git](#2-installing-git)~~ ✅
-3. ~~[Initial Setup](#3-initial-setup)~~ ✅
-4. ~~[Basic Terminal Commands](#4-basic-terminal-commands)~~ ✅
-5. ~~[Creating Your First Repository](#5-creating-your-first-repository)~~ ✅
-6. ~~[Tracking Changes](#6-tracking-changes)~~ ✅
-7. ~~[Connecting to GitHub](#7-connecting-to-github)~~ ✅
-8. ~~[Pushing & Pulling](#8-pushing--pulling)~~ ✅
-9. ~~[Branching](#9-branching)~~ ✅
-10. ~~[Pull Requests](#10-pull-requests)~~ ✅
-11. ~~[Merging Branches](#11-merging-branches)~~ ✅
+1. [What is Git & GitHub?](#1-what-is-git--github)
+2. [Installing Git](#2-installing-git)
+3. [Initial Setup](#3-initial-setup)
+4. [Basic Terminal Commands](#4-basic-terminal-commands)
+5. [Creating Your First Repository](#5-creating-your-first-repository)
+6. [Tracking Changes](#6-tracking-changes)
+7. [Connecting to GitHub](#7-connecting-to-github)
+8. [Pushing & Pulling](#8-pushing--pulling)
+9. [Branching](#9-branching)
+10. [Pull Requests](#10-pull-requests)
+11. [Merging Branches](#11-merging-branches)
 12. [Handling Merge Conflicts](#12-handling-merge-conflicts)
 13. [GitHub Issues](#13-github-issues)
 14. [GitHub Projects](#14-github-projects)
