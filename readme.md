@@ -11,17 +11,18 @@ A step-by-step guide to learning Git and GitHub from scratch. This guide uses th
 3. [Initial Setup](#3-initial-setup)
 4. [Basic Terminal Commands](#4-basic-terminal-commands)
 5. [Creating Your First Repository](#5-creating-your-first-repository)
-6. [Tracking Changes](#6-tracking-changes)
-7. [Connecting to GitHub](#7-connecting-to-github)
-8. [Pushing & Pulling](#8-pushing--pulling)
-9. [Branching](#9-branching)
-10. [Pull Requests](#10-pull-requests)
-11. [Merging Branches](#11-merging-branches)
-12. [Handling Merge Conflicts](#12-handling-merge-conflicts)
-13. [GitHub Issues](#13-github-issues)
-14. [GitHub Projects](#14-github-projects)
-15. [Useful Extras](#15-useful-extras)
-16. [Cheat Sheet](#16-cheat-sheet)
+6. [Cloning a Repository](#6-cloning-a-repository)
+7. [Tracking Changes](#7-tracking-changes)
+8. [Connecting to GitHub](#8-connecting-to-github)
+9. [Pushing & Pulling](#9-pushing--pulling)
+10. [Branching](#10-branching)
+11. [Pull Requests](#11-pull-requests)
+12. [Merging Branches](#12-merging-branches)
+13. [Handling Merge Conflicts](#13-handling-merge-conflicts)
+14. [GitHub Issues](#14-github-issues)
+15. [GitHub Projects](#15-github-projects)
+16. [Useful Extras](#16-useful-extras)
+17. [Cheat Sheet](#17-cheat-sheet)
 
 ---
 
@@ -106,11 +107,15 @@ pwd
 # List what files are here
 ls
 
-# Move into the git_practice folder (adjust path to match your setup)
-cd path/to/git_practice
+# Create a folder and move into it
+mkdir test-folder
+cd test-folder
 
-# List the project files
-ls
+# Go back up one directory
+cd ..
+
+# Clean up
+rmdir test-folder
 ```
 
 ---
@@ -134,11 +139,122 @@ You'll see: `Initialized empty Git repository in /path/to/my-project/.git/`
 
 The `.git` folder is where Git stores all its tracking data. You don't need to touch it — just know it exists.
 
-> **This project:** This `git_practice` folder is already a Git repo. You can start using Git commands right away.
+> **Note:** You don't need to run `git init` for this guide. In the next section, you'll clone an existing repository from GitHub — which is the more common way to start working on a project.
 
 ---
 
-## 6. Tracking Changes
+## 6. Cloning a Repository
+
+**Cloning** creates a local copy of a repository that already exists on GitHub. Instead of starting from scratch with `git init`, you download the entire project — all its files, branches, and commit history.
+
+### When to Clone vs. Create
+
+- **`git init`** — you're starting a brand-new project from scratch
+- **`git clone`** — you want a copy of an existing project from GitHub
+
+In practice, cloning is far more common. Most of the time you'll be joining a project that already exists rather than creating one from scratch.
+
+### How to Clone a Repository
+
+```bash
+# Clone a repository (creates a folder with the repo name)
+git clone https://github.com/username/repo-name.git
+
+# Clone into a specific folder name
+git clone https://github.com/username/repo-name.git my-folder
+```
+
+### What Happens When You Clone
+
+When you run `git clone`, Git:
+1. Creates a new folder with the repository name
+2. Downloads all files, branches, and commit history
+3. Automatically sets up a **remote** called `origin` pointing back to the GitHub URL
+4. Checks out the default branch (usually `main`)
+
+You can verify the remote connection at any time:
+```bash
+git remote -v
+```
+
+This shows the `fetch` and `push` URLs — they point to the GitHub repository you cloned from.
+
+### Permissions: What Can You Do With a Clone?
+
+Cloning a public repo gives you a full local copy, but **what you can do with the remote depends on your permissions**:
+
+| Scenario | Can you clone? | Can you push? |
+|----------|---------------|---------------|
+| Public repo, you're **not** a collaborator | Yes | **No** |
+| Public repo, you **are** a collaborator | Yes | Yes |
+| Private repo, you're **not** a collaborator | No | No |
+| Private repo, you **are** a collaborator | Yes | Yes |
+
+**If you don't have write access:**
+- Everything you do is **local only** — commits, branches, and changes all stay on your machine
+- Running `git push` will fail with a permission error
+- To contribute to someone else's repo, you'd **fork** it first (create your own copy on GitHub), then clone your fork
+
+**How to check if you can push:**
+```bash
+# Check your remote URL
+git remote -v
+
+# Try a dry-run push (tests permissions without actually pushing anything)
+git push --dry-run
+```
+
+If the dry run succeeds quietly, you have write access. If you see a `403` or `permission denied` error, you're read-only.
+
+### Practice Exercise: Clone This Repository
+
+This is your first hands-on exercise. You're going to clone this guide's repository and explore it.
+
+**Step 1 — Navigate to where you want the project:**
+```bash
+# Go to your Desktop (or wherever you keep projects)
+cd ~/Desktop
+```
+
+**Step 2 — Clone the repository:**
+```bash
+git clone https://github.com/JRuelasDLDS/git-practice.git
+```
+
+You should see output like:
+```
+Cloning into 'git-practice'...
+remote: Enumerating objects: ...
+Receiving objects: 100% ...
+```
+
+**Step 3 — Move into the cloned folder and explore:**
+```bash
+# Move into the project
+cd git-practice
+
+# List the files
+ls
+
+# See the commit history
+git log --oneline
+
+# Check the remote connection
+git remote -v
+```
+
+**Step 4 — Check your permissions:**
+```bash
+git push --dry-run
+```
+
+If you have write access, the dry run will succeed silently. If not, you'll see a permission error — and that's perfectly fine. Everything from here on works locally regardless of push access.
+
+> **From here on:** All practice exercises in this guide use the files in this cloned repository (`index.html`, `style.css`, `app.js`).
+
+---
+
+## 7. Tracking Changes
 
 This is the core Git workflow you'll use every day.
 
@@ -208,7 +324,7 @@ git diff --staged
 
 ---
 
-## 7. Connecting to GitHub
+## 8. Connecting to GitHub
 
 ### Create a GitHub Account
 Go to https://github.com and sign up for a free account.
@@ -243,7 +359,7 @@ After pushing, refresh your GitHub repository page — you should see all your f
 
 ---
 
-## 8. Pushing & Pulling
+## 9. Pushing & Pulling
 
 ### Push (Upload Local Changes to GitHub)
 After making commits locally, send them to GitHub:
@@ -283,7 +399,7 @@ git log HEAD..origin/main --oneline
 
 ---
 
-## 9. Branching
+## 10. Branching
 
 Branches let you work on different features or fixes without affecting the main code. Think of it like making a copy of your project to experiment on.
 
@@ -355,7 +471,7 @@ git push origin --delete feature/update-styles
 
 ---
 
-## 10. Pull Requests
+## 11. Pull Requests
 
 A **pull request** (PR) is how you propose changes from one branch to another on GitHub. It lets others review your code before it gets merged into the main branch.
 
@@ -542,7 +658,7 @@ git pull --prune
 
 ---
 
-## 11. Merging Branches
+## 12. Merging Branches
 
 Merging takes the changes from one branch and applies them to another.
 
@@ -595,7 +711,7 @@ git pull origin main
 
 ---
 
-## 12. Handling Merge Conflicts
+## 13. Handling Merge Conflicts
 
 A **merge conflict** happens when two branches change the same lines in the same file. Git can't decide which version to keep, so it asks you to choose.
 
@@ -838,7 +954,7 @@ git checkout -b feature/my-feature
 
 ---
 
-## 13. GitHub Issues
+## 14. GitHub Issues
 
 **Issues** are GitHub's built-in way to track bugs, feature requests, and tasks. They connect directly to your branches and PRs, creating a paper trail from "we need to fix this" to "here's the code that fixed it."
 
@@ -938,7 +1054,7 @@ gh issue close 3
 
 ---
 
-## 14. GitHub Projects
+## 15. GitHub Projects
 
 **Projects** are GitHub's built-in project management boards. They let you organize issues and PRs into visual workflows — like a kanban board or spreadsheet — so you can track what's planned, in progress, and done.
 
@@ -1043,7 +1159,7 @@ For a spreadsheet-style overview:
 
 ---
 
-## 15. Useful Extras
+## 16. Useful Extras
 
 ### .gitignore
 The `.gitignore` file tells Git which files to ignore (not track). This project already has one. Common patterns:
@@ -1152,7 +1268,7 @@ git show abc1234
 
 ---
 
-## 16. Cheat Sheet
+## 17. Cheat Sheet
 
 ### Setup
 | Command | Description |
